@@ -1,0 +1,30 @@
+<div class="chart">
+  <!-- Gridlines sit behind the bars in the plot column. -->
+  <div class="chart__grid" aria-hidden="true">
+    @for (tick of ticks; track tick) {
+      <span class="chart__gridline" [class.is-zero]="tick === 0" [style.left.%]="tickLeft(tick)"></span>
+    }
+  </div>
+
+  <ul class="chart__rows" role="list">
+    @for (row of rows; track row.label) {
+      <li class="row" role="listitem" [class.is-highlight]="row.highlight" [title]="describe(row)">
+        <span class="row__label">{{ row.label }}</span>
+        <span class="row__plot">
+          <span
+            class="row__bar"
+            [class.is-below]="row.distance < 0"
+            [style.width.%]="barWidth(row.distance)"
+            aria-hidden="true"></span>
+          <span class="visually-hidden">{{ describe(row) }}</span>
+        </span>
+      </li>
+    }
+  </ul>
+
+  <div class="chart__axis" aria-hidden="true">
+    @for (tick of ticks; track tick) {
+      <span class="chart__tick" [style.left.%]="tickLeft(tick)">{{ tickLabel(tick) }}</span>
+    }
+  </div>
+</div>

@@ -1,0 +1,74 @@
+<section class="hero">
+  <img
+    class="hero__art hero__art--left"
+    src="assets/illustrations/clipboard.webp"
+    width="843"
+    height="918"
+    alt=""
+    aria-hidden="true" />
+  <img
+    class="hero__art hero__art--right"
+    src="assets/illustrations/pie-chart.webp"
+    width="792"
+    height="468"
+    alt=""
+    aria-hidden="true" />
+
+  <div class="hero__content">
+    <!-- The slot keeps its height while loading so the title doesn't shift when the year arrives. -->
+    <div class="hero__badge-slot">
+      @if (latestYear$ | async; as year) {
+        <p class="hero__badge">
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4" />
+            <path d="m5.2 8.2 1.9 1.9 3.7-3.9" fill="none" stroke="currentColor" stroke-width="1.5"
+              stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          Updated as per {{ year }} cutoffs
+        </p>
+      }
+    </div>
+
+    <h1 class="hero__title">
+      Find the Right <span class="nowrap">MHT-CET</span><br />
+      Engineering College.
+    </h1>
+    <p class="hero__subtitle">Find the right Engineering College in Maharashtra based on your 12th std CET marks</p>
+
+    <div class="hero__actions">
+      <a class="btn btn--primary" routerLink="/preference-list">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z" />
+          <path d="m13.5 6.5 4 4" />
+          <path d="M3 3l6 6" />
+        </svg>
+        Build Preference List
+      </a>
+      <a class="btn btn--secondary" routerLink="/admission-chances">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12a9 9 0 1 1-9-9" />
+          <path d="M17 12a5 5 0 1 1-5-5" />
+          <path d="M12 12 20 4" />
+          <path d="M17 4h3v3" />
+        </svg>
+        Predict my Chances
+      </a>
+    </div>
+
+    <div class="hero__preview">
+      <svg class="hero__sparkles" viewBox="0 0 56 52" aria-hidden="true">
+        <path d="M34 2c1.2 8.6 4.4 11.8 13 13-8.6 1.2-11.8 4.4-13 13-1.2-8.6-4.4-11.8-13-13 8.6-1.2 11.8-4.4 13-13Z" />
+        <path d="M11 26c.8 5.4 2.6 7.2 8 8-5.4.8-7.2 2.6-8 8-.8-5.4-2.6-7.2-8-8 5.4-.8 7.2-2.6 8-8Z" />
+      </svg>
+      <app-chance-card
+        [collegeName]="sample.collegeName"
+        [branch]="sample.branch"
+        [category]="sample.category"
+        [chance]="sample.chance"
+        [userMarks]="sample.userMarks"
+        [cutoff]="sample.cutoff" />
+    </div>
+  </div>
+</section>

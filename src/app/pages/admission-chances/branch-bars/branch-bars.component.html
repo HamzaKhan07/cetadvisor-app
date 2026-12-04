@@ -1,0 +1,10 @@
+<!-- Explicit roles: display: contents on the rows can drop the implicit list semantics. -->
+<ul class="bars" role="list">
+  @for (bar of bars; track bar.label) {
+    <li class="bar" role="listitem" [attr.data-tone]="bar.tone" [class.is-highlight]="bar.highlight">
+      <span class="bar__label">{{ bar.label }}</span>
+      <span class="bar__track" aria-hidden="true"><span [style.width.%]="width(bar.fill)"></span></span>
+      <span class="bar__value">{{ bar.value }}</span>
+    </li>
+  }
+</ul>

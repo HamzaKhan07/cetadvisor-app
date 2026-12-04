@@ -1,0 +1,41 @@
+<header class="header">
+  <div class="header__inner">
+    <a class="header__logo" routerLink="/" aria-label="CETAdvisor home" (click)="closeMenu()">
+      <span aria-hidden="true">CET</span>
+    </a>
+
+    <button
+      type="button"
+      class="header__toggle"
+      [attr.aria-expanded]="menuOpen"
+      aria-controls="primary-nav"
+      [attr.aria-label]="menuOpen ? 'Close menu' : 'Open menu'"
+      (click)="toggleMenu()">
+      @if (menuOpen) {
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+          <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      } @else {
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+          <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      }
+    </button>
+
+    <nav id="primary-nav" class="header__nav" [class.is-open]="menuOpen" aria-label="Primary">
+      <ul class="header__list">
+        @for (link of navLinks; track link.path) {
+          <li>
+            <a
+              class="header__link"
+              [routerLink]="link.path"
+              routerLinkActive="is-active"
+              (click)="closeMenu()">
+              {{ link.label }}
+            </a>
+          </li>
+        }
+      </ul>
+    </nav>
+  </div>
+</header>

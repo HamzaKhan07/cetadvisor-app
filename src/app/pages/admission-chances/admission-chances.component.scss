@@ -1,0 +1,182 @@
+@use '../../shared/styles/tool-page';
+
+/* Results are a set of cards rather than one panel. A column so the empty-state panel can stretch to the bottom. */
+.panel--results {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.cards {
+  display: grid;
+  grid-template-areas:
+    'chance'
+    'branches'
+    'cutoffs'
+    'distance';
+  gap: 16px;
+}
+
+.chart-card {
+  min-width: 0;
+  padding: clamp(18px, 2vw, 28px);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.chart-card--chance {
+  grid-area: chance;
+}
+
+.chart-card--branches {
+  grid-area: branches;
+}
+
+.chart-card--cutoffs {
+  grid-area: cutoffs;
+}
+
+.chart-card--distance {
+  grid-area: distance;
+}
+
+.chart-card__title {
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.chart-card__subtitle {
+  margin: 4px 0 24px;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.chart-card__note {
+  margin-top: 18px;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.back-tab {
+  display: none;
+}
+
+/* ---- "What this means" block under the chance card ---- */
+.insight {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--color-border-subtle);
+
+  --level-accent: var(--color-success);
+  --level-track: var(--color-success-surface);
+
+  &[data-level='medium'] {
+    --level-accent: var(--color-warning);
+    --level-track: var(--color-warning-surface);
+  }
+
+  &[data-level='low'] {
+    --level-accent: var(--color-danger);
+    --level-track: var(--color-danger-surface);
+  }
+}
+
+.insight__verdict {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--level-track);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.insight__facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 14px 20px;
+  margin: 18px 0 0;
+
+  dt {
+    font-size: 0.6875rem;
+    color: var(--color-text-muted);
+  }
+
+  dd {
+    margin: 2px 0 0;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.3;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.insight__chance {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ---- Desktop: form beside a 2×2 grid of cards; both columns run to the bottom ---- */
+@media (min-width: 1024px) {
+  .page {
+    grid-template-columns: minmax(300px, 380px) minmax(0, 1fr);
+  }
+}
+
+/* Two card columns only once each card gets ~400px; narrower and the charts get cramped. */
+@media (min-width: 1280px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      'chance distance'
+      'branches cutoffs';
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .panel--results {
+    scroll-margin-top: 16px;
+  }
+}
+
+/* ---- Phone: cards stack; a tab at the top returns to the form ---- */
+@media (max-width: 767px) {
+  .panel--results {
+    padding-top: 28px;
+  }
+
+  .chart-card {
+    padding: 16px;
+  }
+
+  .chart-card__title {
+    font-size: 1rem;
+  }
+
+  .chart-card__subtitle {
+    margin-bottom: 18px;
+    font-size: 0.75rem;
+  }
+
+  .back-tab {
+    position: absolute;
+    top: 0;
+    left: calc(-1 * var(--page-gutter));
+    display: inline-grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border: 0;
+    border-radius: 0 4px 4px 0;
+    background: var(--color-surface-muted);
+    color: var(--color-text-muted);
+    cursor: pointer;
+
+    svg {
+      width: 14px;
+      height: 14px;
+    }
+  }
+}

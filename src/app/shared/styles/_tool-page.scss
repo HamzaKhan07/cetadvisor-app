@@ -1,0 +1,164 @@
+/*
+ * Shared layout for the "form on the left, results on the right" tool pages
+ * (Preference List, Admission Chances). Included with @use by each page component.
+ *
+ * Markup: .page[data-mobile-view] > .panel.panel--form + .panel.panel--results.
+ * On phones only one panel shows at a time, switched by data-mobile-view.
+ */
+:host {
+  display: block;
+}
+
+.page {
+  display: grid;
+  gap: 16px;
+  min-height: calc(100vh - var(--header-height));
+  padding: 16px clamp(12px, 1.5vw, 24px) 24px;
+  border-top: 1px solid var(--color-border-subtle);
+  background: var(--color-surface-page);
+}
+
+.panel {
+  min-width: 0;
+  padding: clamp(20px, 2vw, 28px);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.panel__title {
+  font-size: 1.375rem;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+/* ---- Form ---- */
+.form {
+  margin-top: 28px;
+}
+
+.form__fields {
+  display: grid;
+  gap: 18px;
+}
+
+.form__submit {
+  width: 100%;
+  margin-top: 36px;
+  border-radius: var(--radius-lg);
+}
+
+.form__error {
+  margin-top: 12px;
+  font-size: 0.875rem;
+  color: var(--color-danger-text);
+  text-align: center;
+}
+
+.notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-top: 20px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--color-danger-surface);
+  color: var(--color-danger-text);
+  font-size: 0.875rem;
+}
+
+.notice__action {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 500;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ---- Results placeholder / loading ---- */
+.state {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 280px;
+  padding: 24px;
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+.state__icon {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 4px;
+  color: var(--color-text-subtle);
+}
+
+.state__title {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.state__text {
+  max-width: 32ch;
+  font-size: 0.875rem;
+}
+
+/* ---- Tablet: stacked, form fields in two columns ---- */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .form__fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .field--full {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---- Phone: one panel at a time, no panel chrome ---- */
+@media (max-width: 767px) {
+  .page {
+    gap: 0;
+    padding: 8px var(--page-gutter) 32px;
+    border-top: 0;
+    background: var(--color-bg);
+  }
+
+  .panel {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .panel--form {
+    padding-inline: clamp(0px, 5vw, 20px);
+  }
+
+  .panel__title {
+    font-size: 1.125rem;
+  }
+
+  .form {
+    margin-top: 20px;
+  }
+
+  .form__fields {
+    gap: 14px;
+  }
+
+  .form__submit {
+    margin-top: 32px;
+  }
+
+  .page[data-mobile-view='form'] .panel--results,
+  .page[data-mobile-view='results'] .panel--form {
+    display: none;
+  }
+}

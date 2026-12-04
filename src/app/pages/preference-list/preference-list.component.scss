@@ -1,0 +1,27 @@
+@use '../../shared/styles/tool-page';
+
+/* ---- Desktop: side by side, filling the viewport; the table scrolls inside its panel ---- */
+@media (min-width: 1024px) {
+  .page {
+    grid-template-columns: minmax(300px, 380px) minmax(0, 1fr);
+    height: calc(100vh - var(--header-height));
+    min-height: 600px;
+  }
+
+  .panel--form {
+    overflow-y: auto;
+  }
+
+  .panel--results {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding-right: clamp(20px, 1.5vw, 22px);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .panel--results {
+    scroll-margin-top: 16px;
+  }
+}

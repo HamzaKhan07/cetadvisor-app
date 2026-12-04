@@ -1,0 +1,78 @@
+:host {
+  display: block;
+}
+
+/* Desktop/tablet: one card centered on the page background. */
+.page {
+  display: grid;
+  place-items: center;
+  min-height: calc(100vh - var(--header-height));
+  padding: 24px var(--page-gutter);
+  border-top: 1px solid var(--color-border-subtle);
+  background: var(--color-surface-page);
+}
+
+.card {
+  width: 100%;
+  max-width: 404px;
+  padding: 36px 52px 40px;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.form {
+  display: grid;
+  gap: 28px;
+}
+
+.field__label {
+  font-size: 1.0625rem;
+  color: var(--color-text);
+}
+
+.download {
+  width: 100%;
+  margin-top: 16px;
+}
+
+.note {
+  margin-top: 14px;
+  font-size: 0.75rem;
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+.notice {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 24px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--color-danger-surface);
+  font-size: 0.875rem;
+  color: var(--color-danger-text);
+}
+
+/* Phone: no card chrome, fields start at the top. */
+@media (max-width: 767px) {
+  .page {
+    display: block;
+    padding: 12px var(--page-gutter) 32px;
+    border-top: 0;
+    background: var(--color-bg);
+  }
+
+  .card {
+    max-width: none;
+    padding: 0 clamp(0px, 2vw, 8px);
+    border: 0;
+    border-radius: 0;
+  }
+
+  .form {
+    gap: 22px;
+  }
+}

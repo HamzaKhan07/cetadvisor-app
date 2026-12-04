@@ -1,0 +1,178 @@
+<header class="results__head">
+  <button type="button" class="results__back" aria-label="Back to preferences" (click)="back.emit()">
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <path d="m10 4-4 4 4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+        stroke-linejoin="round" />
+    </svg>
+  </button>
+
+  <h2 class="results__title">{{ rows.length }} {{ rows.length === 1 ? 'College' : 'Colleges' }} for your Fit</h2>
+
+  <button
+    type="button"
+    class="btn btn--outline results__export"
+    title="Download as PDF"
+    aria-label="Export as PDF"
+    [disabled]="exporting || rows.length === 0"
+    (click)="exportPdf()">
+    @if (exporting) {
+      <span class="spinner" aria-hidden="true"></span>
+    } @else {
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z" fill="none" stroke="currentColor"
+          stroke-width="1.6" stroke-linejoin="round" />
+        <path d="M14 3v5h5M12 11v6m-2.5-2.5L12 17l2.5-2.5" fill="none" stroke="currentColor" stroke-width="1.6"
+          stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    }
+    <span class="results__export-label">Export</span>
+  </button>
+</header>
+
+@if (exportFailed) {
+  <p class="results__export-error" role="alert">Couldn't create the PDF. Please try again.</p>
+}
+
+@if (rows.length === 0) {
+  <div class="results__empty">
+    <p class="results__empty-title">No colleges match these preferences</p>
+    <p>Try a different place, category or college status.</p>
+  </div>
+} @else {
+  <!-- Tablet / desktop -->
+  <!-- The frame owns the border and rounded corners and clips the inner scroller's scrollbars to them. -->
+  <div class="table-frame">
+    <div class="table-wrap" tabindex="0" aria-label="Preference list table">
+      <table class="table">
+        <thead>
+          <tr>
+            <th scope="col" class="table__center">Pref No.</th>
+            <th scope="col" class="table__num">Choice Code</th>
+            <th scope="col" class="table__college">College</th>
+            <th scope="col" class="table__num">Cutoff</th>
+            <th scope="col" class="table__num">Your Marks</th>
+            <th scope="col" class="table__num">
+              <span class="table__match-head">Match Score <app-match-info /></span>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of rows; track row.prefNo) {
+            <tr>
+              <td class="table__center"><span class="pref-no">{{ row.prefNo }}</span></td>
+              <td class="table__num">{{ row.choiceCode }}</td>
+              <td class="table__college">
+                <span class="college-name">{{ row.collegeName }}</span>
+                <span class="tags">
+                  <span class="tag" [title]="row.status">{{ row.statusLabel }}</span>
+                  <span class="tag" title="Quota">{{ row.quotaLabel }}</span>
+                </span>
+              </td>
+              <td class="table__num table__cutoff">{{ row.cutoff | number: '1.2-2' }}%</td>
+              <td class="table__num">
+                <span class="marks">
+                  <span class="marks__value">
+                    <svg viewBox="0 0 16 16" aria-hidden="true">
+                      <path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    {{ criteria.perc | number: '1.2-2' }}%
+                  </span>
+                  <span class="marks__margin" [attr.aria-label]="(row.margin | number: '1.2-2') + '% above cutoff'">
+                    +{{ row.margin | number: '1.2-2' }}%
+                  </span>
+                </span>
+              </td>
+              <td class="table__num">
+                <span class="match" [attr.data-level]="row.matchLevel">
+                  <svg class="match__ring" viewBox="0 0 120 120" aria-hidden="true">
+                    <circle class="donut__track" cx="60" cy="60" [attr.r]="radius" />
+                    <circle
+                      class="donut__arc"
+                      cx="60"
+                      cy="60"
+                      [attr.r]="radius"
+                      [attr.transform]="'rotate(' + arcRotation(row.matchScore) + ' 60 60)'"
+                      [style.--arc]="arcLength(row.matchScore)"
+                      [style.--circ]="circumference" />
+                  </svg>
+                  <span class="match__value">{{ row.matchScore | number: '1.1-1' }}%</span>
+                </span>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <p class="results__note">Ordered highest cutoff → lowest, ready to key into the CAP form</p>
+
+  <!-- Phone -->
+  <ol class="cards">
+    @for (row of rows; track row.prefNo) {
+      <li class="card">
+        <div class="card__info">
+          <h3 class="card__title">{{ row.collegeName }}</h3>
+          <span class="tags">
+            <span class="tag" [title]="row.status">{{ row.statusLabel }}</span>
+            <span class="tag" title="Quota">{{ row.quotaLabel }}</span>
+          </span>
+
+          <dl class="card__stats">
+            <div class="card__stat">
+              <dt>Pref</dt>
+              <dd>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="1.6" />
+                  <circle cx="12" cy="9" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6" />
+                  <path d="m8.5 13.8-1.5 7 5-2.5 5 2.5-1.5-7" fill="none" stroke="currentColor" stroke-width="1.6"
+                    stroke-linejoin="round" />
+                </svg>
+                {{ row.prefNo < 10 ? '0' + row.prefNo : row.prefNo }}
+              </dd>
+            </div>
+            <div class="card__stat">
+              <dt>Cutoff</dt>
+              <dd>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M20.5 10.5A8.5 8.5 0 1 1 13.5 3.6" fill="none" stroke="currentColor" stroke-width="1.6"
+                    stroke-linecap="round" />
+                  <path d="M16.3 12a4.3 4.3 0 1 1-4.3-4.3" fill="none" stroke="currentColor" stroke-width="1.6"
+                    stroke-linecap="round" />
+                  <path d="m12 12 7-7m-3 0h3v3" fill="none" stroke="currentColor" stroke-width="1.6"
+                    stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                {{ row.cutoff | number: '1.2-2' }}%
+              </dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="card__score">
+          <div
+            class="donut"
+            role="img"
+            [attr.data-level]="row.matchLevel"
+            [attr.aria-label]="'Match score ' + (row.matchScore | number: '1.0-1') + '%'">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="donut__track" cx="60" cy="60" [attr.r]="radius" />
+              <circle
+                class="donut__arc"
+                cx="60"
+                cy="60"
+                [attr.r]="radius"
+                [attr.transform]="'rotate(' + arcRotation(row.matchScore) + ' 60 60)'"
+                [style.--arc]="arcLength(row.matchScore)"
+                [style.--circ]="circumference" />
+            </svg>
+            <span class="donut__value" aria-hidden="true">{{ row.matchScore | number: '1.0-1' }}%</span>
+          </div>
+          <div class="card__score-label">
+            <span aria-hidden="true">Match Score</span>
+            <app-match-info [level]="row.matchLevel" />
+          </div>
+        </div>
+      </li>
+    }
+  </ol>
+}

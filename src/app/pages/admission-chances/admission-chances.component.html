@@ -1,0 +1,200 @@
+<div class="page" [attr.data-mobile-view]="mobileView">
+  <section class="panel panel--form" aria-labelledby="chances-form-title">
+    <h1 id="chances-form-title" class="panel__title">Enter your preferences</h1>
+
+    @if (collegesState === 'error') {
+      <div class="notice" role="alert">
+        <p>We couldn't load the list of colleges.</p>
+        <button type="button" class="notice__action" (click)="loadColleges()">Try again</button>
+      </div>
+    }
+
+    <form class="form" [formGroup]="form" (ngSubmit)="predict()" novalidate>
+      <div class="form__fields">
+        <div class="field field--full" [class.is-invalid]="isInvalid('college')">
+          <label class="field__label" for="chances-college">College Name</label>
+          <app-college-autocomplete
+            formControlName="college"
+            inputId="chances-college"
+            [options]="colleges"
+            [placeholder]="collegesState === 'loading' ? 'Loading colleges…' : 'Start typing a college name'"
+            [invalid]="isInvalid('college')"
+            [describedBy]="isInvalid('college') ? 'chances-college-error' : details ? 'chances-college-hint' : null" />
+          @if (isInvalid('college')) {
+            <p id="chances-college-error" class="field__error">Pick a college from the list.</p>
+          } @else if (details) {
+            <p id="chances-college-hint" class="field__hint">{{ details.place }} · Code {{ details.collegeId }}</p>
+          } @else if (detailsState === 'error') {
+            <p class="field__error" role="alert">
+              Couldn't load this college's courses.
+              <button type="button" class="link-btn" (click)="retryDetails()">Try again</button>
+            </p>
+          }
+        </div>
+
+        <div class="field field--full" [class.is-invalid]="isInvalid('choiceCode')">
+          <label class="field__label" for="chances-course">Course</label>
+          <div class="field__control">
+            <select
+              id="chances-course"
+              class="select"
+              formControlName="choiceCode"
+              [attr.aria-invalid]="isInvalid('choiceCode')"
+              [attr.aria-describedby]="isInvalid('choiceCode') ? 'chances-course-error' : null">
+              <option value="" disabled>{{ coursePlaceholder }}</option>
+              @for (course of courseOptions; track course.choiceCode) {
+                <option [value]="course.choiceCode">{{ course.courseName }}</option>
+              }
+            </select>
+            <svg class="field__chevron" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </div>
+          @if (isInvalid('choiceCode')) {
+            <p id="chances-course-error" class="field__error">Select a course.</p>
+          }
+        </div>
+
+        <div class="field" [class.is-invalid]="isInvalid('perc')">
+          <label class="field__label" for="chances-perc">12th Std Percentage</label>
+          <div class="field__control">
+            <input
+              id="chances-perc"
+              class="input input--suffixed"
+              type="number"
+              inputmode="decimal"
+              min="0"
+              max="100"
+              step="0.01"
+              placeholder="0.00"
+              formControlName="perc"
+              [attr.aria-invalid]="isInvalid('perc')"
+              [attr.aria-describedby]="isInvalid('perc') ? 'chances-perc-error' : null" />
+            <span class="field__suffix" aria-hidden="true">%</span>
+          </div>
+          @if (isInvalid('perc')) {
+            <p id="chances-perc-error" class="field__error">Enter a percentage between 0 and 100.</p>
+          }
+        </div>
+
+        <div class="field" [class.is-invalid]="isInvalid('category')">
+          <label class="field__label" for="chances-category">Caste</label>
+          <div class="field__control">
+            <select
+              id="chances-category"
+              class="select"
+              formControlName="category"
+              [attr.aria-invalid]="isInvalid('category')"
+              [attr.aria-describedby]="isInvalid('category') ? 'chances-category-error' : null">
+              <option value="" disabled>{{ categoryPlaceholder }}</option>
+              @for (category of categoryOptions; track category) {
+                <option [value]="category">{{ category }}</option>
+              }
+            </select>
+            <svg class="field__chevron" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </div>
+          @if (isInvalid('category')) {
+            <p id="chances-category-error" class="field__error">Select a caste.</p>
+          }
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn--dark form__submit">
+        Predict Admission Chances
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+      </button>
+    </form>
+  </section>
+
+  <section #resultsPanel class="panel--results" aria-label="Admission chances">
+    @if (result; as r) {
+      <button type="button" class="back-tab" aria-label="Back to preferences" (click)="showForm()">
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path d="m10 4-4 4 4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+      </button>
+
+      <div class="cards">
+        <article class="chart-card chart-card--chance" aria-label="Chance of admission">
+          <app-chance-card
+            variant="plain"
+            [collegeName]="r.criteria.college.collegeName"
+            [branch]="r.selected.courseName"
+            [category]="r.criteria.category"
+            [chance]="r.selected.chance"
+            [userMarks]="r.criteria.perc"
+            [cutoff]="r.selected.cutoff"
+            [barScaleMin]="barScaleMin" />
+
+          <div class="insight" [attr.data-level]="r.selected.level">
+            <p class="insight__verdict">{{ verdict }}</p>
+            <dl class="insight__facts">
+              <div class="insight__fact">
+                <dt>Gap to cutoff</dt>
+                <dd>{{ r.selected.distance >= 0 ? '+' : '−' }}{{ abs(r.selected.distance) | number: '1.2-2' }} pts</dd>
+              </div>
+              <div class="insight__fact">
+                <dt>Closing merit rank</dt>
+                <dd>{{ r.selected.meritRank | number }}</dd>
+              </div>
+              <div class="insight__fact">
+                <dt>Best odds at this college</dt>
+                @if (better; as b) {
+                  <dd>{{ b.courseName }} <span class="insight__chance">{{ b.chance }}%</span></dd>
+                } @else {
+                  <dd>This branch <span class="insight__chance">{{ r.selected.chance }}%</span></dd>
+                }
+              </div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="chart-card chart-card--branches" aria-labelledby="branches-title">
+          <h2 id="branches-title" class="chart-card__title">Chances across each Branch</h2>
+          <p class="chart-card__subtitle">
+            Your marks are above the cutoff in {{ branchesAbove }} of {{ r.branches.length }}
+            {{ r.branches.length === 1 ? 'branch' : 'branches' }}
+          </p>
+          <app-branch-bars [bars]="chanceBars" />
+          @if (r.unavailable.length) {
+            <p class="chart-card__note">No {{ r.criteria.category }} cutoff for: {{ r.unavailable.join(', ') }}</p>
+          }
+        </article>
+
+        <article class="chart-card chart-card--cutoffs" aria-labelledby="cutoffs-title">
+          <h2 id="cutoffs-title" class="chart-card__title">Branch-wise Cutoffs</h2>
+          <p class="chart-card__subtitle">Closing cutoffs for {{ r.criteria.category }} across all branches</p>
+          <app-branch-bars [bars]="cutoffBars" />
+          @if (cutoffScaleMin > 0) {
+            <p class="chart-card__note">Bars start at {{ cutoffScaleMin }}% so close cutoffs are easier to compare.</p>
+          }
+        </article>
+
+        <article class="chart-card chart-card--distance" aria-labelledby="distance-title">
+          <h2 id="distance-title" class="chart-card__title">Distance from cutoff, by branch</h2>
+          <p class="chart-card__subtitle">
+            {{ r.criteria.college.collegeName }} · {{ r.criteria.category }} · {{ r.criteria.perc | number: '1.2-2' }}%
+          </p>
+          <app-distance-chart [rows]="distanceRows" />
+        </article>
+      </div>
+    } @else {
+      <div class="panel state">
+        <svg class="state__icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M21 12a9 9 0 1 1-9-9M17 12a5 5 0 1 1-5-5M12 12l8-8M17 4h3v3" fill="none" stroke="currentColor"
+            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <p class="state__title">Your admission chances will appear here</p>
+        <p class="state__text">Pick a college, course and caste, then select Predict Admission Chances.</p>
+      </div>
+    }
+  </section>
+</div>

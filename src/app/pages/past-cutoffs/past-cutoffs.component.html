@@ -1,0 +1,66 @@
+<div class="page">
+  <section class="card" aria-labelledby="past-cutoffs-title">
+    <h1 id="past-cutoffs-title" class="visually-hidden">Past Cutoffs</h1>
+
+    @if (state === 'error') {
+      <div class="notice" role="alert">
+        <p>We couldn't load the past cutoffs.</p>
+        <button type="button" class="link-btn" (click)="load()">Try again</button>
+      </div>
+    }
+
+    <form class="form" [formGroup]="form" (submit)="$event.preventDefault()">
+      <div class="field">
+        <label class="field__label" for="past-year">Year</label>
+        <div class="field__control">
+          <select id="past-year" class="select" formControlName="year">
+            @if (state === 'loading') {
+              <option value="" disabled>Loading…</option>
+            }
+            @for (year of years; track year.year) {
+              <option [value]="year.year">{{ year.year }}</option>
+            }
+          </select>
+          <svg class="field__chevron" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="past-round">CAP round</label>
+        <div class="field__control">
+          <select id="past-round" class="select" formControlName="round">
+            @if (state === 'loading') {
+              <option value="" disabled>Loading…</option>
+            }
+            @for (round of rounds; track round.roundNo) {
+              <option [value]="round.roundNo">{{ round.roundNo }}</option>
+            }
+          </select>
+          <svg class="field__chevron" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- A real link (not window.open) so it is never popup-blocked and can be opened in a new tab. -->
+      @if (selectedLink; as link) {
+        <a
+          class="btn btn--dark download"
+          [href]="link"
+          target="_blank"
+          rel="noopener noreferrer"
+          [attr.aria-label]="'Download ' + form.controls.round.value + ' cutoffs for ' + form.controls.year.value + ' (PDF, opens in a new tab)'">
+          Download
+        </a>
+      } @else {
+        <button type="button" class="btn btn--dark download" disabled>Download</button>
+      }
+    </form>
+
+    <p class="note">Opens the official CET Cell cutoff PDF in a new tab.</p>
+  </section>
+</div>

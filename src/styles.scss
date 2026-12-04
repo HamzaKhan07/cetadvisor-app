@@ -1,1 +1,387 @@
-/* You can add global styles to this file, and also import other style files */
+/* ==========================================================================
+   Design tokens — every color in the app must come from these variables.
+   ========================================================================== */
+:root {
+  /* Typography */
+  --font-display: 'Domine', Georgia, 'Times New Roman', serif;
+  --font-body: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Neutrals */
+  --color-bg: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f2f2f2;
+  --color-surface-muted-hover: #e8e8e8;
+  --color-text: #111111;
+  --color-text-secondary: #3a3a3a;
+  --color-text-muted: #6b6b6b;
+  --color-text-subtle: #8a8a8a;
+  --color-border: #d4d4d4;
+  --color-border-subtle: #e6e6e6;
+  --color-surface-page: #f8f8f8;
+  --color-focus-ring: #111111;
+  --color-shadow: rgba(17, 17, 17, 0.12);
+
+  /* Inverse (dark) action */
+  --color-inverse: #111111;
+  --color-inverse-hover: #2e2e2e;
+  --color-on-inverse: #ffffff;
+
+  /* Brand / primary action */
+  --color-primary: #ffb46e;
+  --color-primary-hover: #ffa552;
+  --color-on-primary: #111111;
+
+  /* Chance levels — used by the chance card, bars and badges */
+  --color-success: #00963a;
+  --color-success-text: #2e7d32;
+  --color-success-track: #b8ecc9;
+  --color-success-surface: #edfcea;
+  --color-success-badge: #a9f0c0;
+  --color-success-badge-text: #14532d;
+
+  --color-warning: #f59e0b;
+  --color-warning-text: #b45309;
+  --color-warning-track: #fde6c3;
+  --color-warning-surface: #fff8eb;
+  --color-warning-badge: #fde2a8;
+  --color-warning-badge-text: #78350f;
+
+  --color-danger: #dc2626;
+  --color-danger-text: #b91c1c;
+  --color-danger-track: #fbd0d0;
+  --color-danger-surface: #fef2f2;
+  --color-danger-badge: #fecaca;
+  --color-danger-badge-text: #7f1d1d;
+  /* Softer red for large filled areas (chart bars), where full red is too loud. */
+  --color-danger-soft: #f58b7f;
+
+  /* Cutoff comparison bar */
+  --color-cutoff: #f9ae6b;
+  --color-cutoff-track: #fde6d3;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+
+  /* Layout */
+  --header-height: 76px;
+  --page-gutter: clamp(16px, 4vw, 48px);
+  --content-max: 1280px;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --header-height: 60px;
+  }
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, p {
+  margin: 0;
+}
+
+img, svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 3px;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 50px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: var(--radius-md);
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+
+  svg {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+  }
+
+  &:active {
+    transform: translateY(1px);
+  }
+}
+
+.btn--primary {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+
+  &:hover {
+    background: var(--color-primary-hover);
+  }
+}
+
+.btn--secondary {
+  background: var(--color-surface-muted);
+  color: var(--color-text);
+
+  &:hover {
+    background: var(--color-surface-muted-hover);
+  }
+}
+
+.btn--dark {
+  background: var(--color-inverse);
+  color: var(--color-on-inverse);
+
+  &:hover:not(:disabled) {
+    background: var(--color-inverse-hover);
+  }
+}
+
+.btn--outline {
+  border: 1px solid var(--color-border-subtle);
+  background: var(--color-surface);
+  color: var(--color-text);
+
+  &:hover:not(:disabled) {
+    background: var(--color-surface-muted);
+  }
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+  transform: none;
+}
+
+.spinner {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+.spinner--lg {
+  width: 28px;
+  height: 28px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==========================================================================
+   Tags (chips)
+   ========================================================================== */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag {
+  display: inline-block;
+  max-width: 100%;
+  padding: 2px 9px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-muted);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: top;
+}
+
+/* ==========================================================================
+   Form fields
+   ========================================================================== */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.field__label {
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+}
+
+.field__control {
+  position: relative;
+}
+
+.input,
+.select {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 1rem; /* 16px keeps iOS from zooming on focus */
+  transition: border-color 0.15s ease;
+
+  &:hover {
+    border-color: var(--color-text-subtle);
+  }
+
+  &:focus-visible {
+    outline-offset: 1px;
+  }
+
+  .field.is-invalid & {
+    border-color: var(--color-danger);
+  }
+}
+
+.input::placeholder {
+  color: var(--color-text-subtle);
+}
+
+.input--suffixed {
+  padding-right: 28px;
+  text-align: right;
+  -moz-appearance: textfield;
+
+  &::-webkit-outer-spin-button,
+  &::-webkit-inner-spin-button {
+    margin: 0;
+    -webkit-appearance: none;
+  }
+}
+
+.field__suffix {
+  position: absolute;
+  top: 50%;
+  right: 13px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.select {
+  padding-right: 36px;
+  appearance: none;
+  text-overflow: ellipsis;
+  cursor: pointer;
+
+  &:invalid,
+  &:has(option[value='']:checked) {
+    color: var(--color-text-subtle);
+  }
+
+  option {
+    color: var(--color-text);
+  }
+}
+
+.field__chevron {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  width: 16px;
+  height: 16px;
+  transform: translateY(-50%);
+  color: var(--color-text-subtle);
+  pointer-events: none;
+}
+
+.field__error {
+  font-size: 0.8125rem;
+  color: var(--color-danger-text);
+}
+
+.field__hint {
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+
+/* Inline text button, e.g. "Try again" inside a message. */
+.link-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 500;
+  color: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

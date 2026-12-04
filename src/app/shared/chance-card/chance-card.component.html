@@ -1,0 +1,53 @@
+<article class="card" [class.card--plain]="variant === 'plain'" [attr.data-level]="level">
+  <div class="card__main">
+    <div class="donut" role="img" [attr.aria-label]="chance + '% chance of admission'">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <circle class="donut__track" cx="60" cy="60" [attr.r]="radius" />
+        <circle
+          class="donut__arc"
+          cx="60"
+          cy="60"
+          [attr.r]="radius"
+          [attr.transform]="'rotate(' + arcRotation + ' 60 60)'"
+          [style.--arc]="arcLength"
+          [style.--circ]="circumference" />
+      </svg>
+      <span class="donut__value" aria-hidden="true">{{ chance }}%</span>
+    </div>
+
+    <div class="card__info">
+      <span class="badge">{{ levelLabel }}</span>
+      <h2 class="card__title">{{ collegeName }}</h2>
+      <p class="card__meta">{{ branch }} · {{ category }}</p>
+
+      <dl class="stats">
+        <div class="stat">
+          <dt class="stat__label">Your marks</dt>
+          <dd class="stat__value stat__value--user">
+            @if (isAboveCutoff) {
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6"
+                  stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            }
+            {{ userMarks | number: '1.2-2' }}%
+          </dd>
+        </div>
+        <div class="stat">
+          <dt class="stat__label">Cutoff</dt>
+          <dd class="stat__value">{{ cutoff | number: '1.2-2' }}%</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+
+  <div class="bars" aria-hidden="true">
+    <span class="bars__label">Your marks</span>
+    <span class="bar bar--user"><span [style.width.%]="barWidth(userMarks)"></span></span>
+    <span class="bars__value">{{ userMarks | number: '1.2-2' }}%</span>
+
+    <span class="bars__label">Cutoff</span>
+    <span class="bar bar--cutoff"><span [style.width.%]="barWidth(cutoff)"></span></span>
+    <span class="bars__value">{{ cutoff | number: '1.2-2' }}%</span>
+  </div>
+</article>

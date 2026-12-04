@@ -1,0 +1,106 @@
+<div class="page" [attr.data-mobile-view]="mobileView">
+  <section class="panel panel--form" aria-labelledby="pref-form-title">
+    <h1 id="pref-form-title" class="panel__title">Enter your preferences</h1>
+
+    @if (optionsState === 'error') {
+      <div class="notice" role="alert">
+        <p>We couldn't load the course, place and category options.</p>
+        <button type="button" class="notice__action" (click)="loadOptions()">Try again</button>
+      </div>
+    }
+
+    <form class="form" [formGroup]="form" (ngSubmit)="generate()" novalidate>
+      <div class="form__fields">
+        <div class="field field--full" [class.is-invalid]="isInvalid('perc')">
+          <label class="field__label" for="pref-perc">12th Std Percentage</label>
+          <div class="field__control">
+            <input
+              id="pref-perc"
+              class="input input--suffixed"
+              type="number"
+              inputmode="decimal"
+              min="0"
+              max="100"
+              step="0.01"
+              placeholder="0.00"
+              formControlName="perc"
+              [attr.aria-invalid]="isInvalid('perc')"
+              [attr.aria-describedby]="isInvalid('perc') ? 'pref-perc-error' : null" />
+            <span class="field__suffix" aria-hidden="true">%</span>
+          </div>
+          @if (isInvalid('perc')) {
+            <p id="pref-perc-error" class="field__error">Enter a percentage between 0 and 100.</p>
+          }
+        </div>
+
+        @for (field of selectFields; track field.key) {
+          <div class="field" [class.is-invalid]="isInvalid(field.key)">
+            <label class="field__label" [for]="'pref-' + field.key">{{ field.label }}</label>
+            <div class="field__control">
+              <select
+                class="select"
+                [id]="'pref-' + field.key"
+                [formControlName]="field.key"
+                [attr.aria-invalid]="isInvalid(field.key)"
+                [attr.aria-describedby]="isInvalid(field.key) ? 'pref-' + field.key + '-error' : null">
+                @if (field.placeholder) {
+                  <option value="" disabled>{{ optionsState === 'loading' ? 'Loading…' : field.placeholder }}</option>
+                }
+                @for (option of options[field.key]; track option) {
+                  <option [value]="option">{{ option }}</option>
+                }
+              </select>
+              <svg class="field__chevron" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </div>
+            @if (isInvalid(field.key)) {
+              <p class="field__error" [id]="'pref-' + field.key + '-error'">Select a {{ field.label | lowercase }}.</p>
+            }
+          </div>
+        }
+      </div>
+
+      <button type="submit" class="btn btn--dark form__submit" [disabled]="resultsState === 'loading'">
+        @if (resultsState === 'loading') {
+          <span class="spinner" aria-hidden="true"></span>
+          Generating…
+        } @else {
+          Generate Preference List
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        }
+      </button>
+
+      @if (resultsState === 'error') {
+        <p class="form__error" role="alert">Something went wrong while generating your list. Please try again.</p>
+      }
+    </form>
+  </section>
+
+  <section #resultsPanel class="panel panel--results" aria-label="Preference list"
+    [attr.aria-busy]="resultsState === 'loading'">
+    <p class="visually-hidden" role="status">{{ statusMessage }}</p>
+
+    @if (resultsState === 'loading') {
+      <div class="state">
+        <span class="spinner spinner--lg" aria-hidden="true"></span>
+        <p class="state__title">Building your preference list…</p>
+      </div>
+    } @else if (resultsState === 'success' && resultsCriteria) {
+      <app-preference-results [rows]="rows" [criteria]="resultsCriteria" (back)="showForm()" />
+    } @else {
+      <div class="state">
+        <svg class="state__icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M9 4h6M9 4a1 1 0 0 0-1 1v1h8V5a1 1 0 0 0-1-1M8 5H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-2M9 11h6M9 15h4"
+            fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <p class="state__title">Your preference list will appear here</p>
+        <p class="state__text">Fill in your details and select Generate Preference List.</p>
+      </div>
+    }
+  </section>
+</div>

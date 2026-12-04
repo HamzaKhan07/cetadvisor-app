@@ -1,0 +1,42 @@
+<input
+  class="input"
+  type="text"
+  role="combobox"
+  autocomplete="off"
+  aria-autocomplete="list"
+  [id]="inputId"
+  [value]="query"
+  [placeholder]="placeholder"
+  [disabled]="disabled"
+  [attr.aria-expanded]="open"
+  [attr.aria-controls]="listId"
+  [attr.aria-activedescendant]="open && activeIndex >= 0 ? optionId(activeIndex) : null"
+  [attr.aria-invalid]="invalid"
+  [attr.aria-describedby]="describedBy"
+  (input)="onInput($any($event.target).value)"
+  (focus)="onFocus()"
+  (blur)="onBlur()"
+  (keydown)="onKeydown($event)" />
+
+<svg class="field__chevron" viewBox="0 0 16 16" aria-hidden="true">
+  <circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5" />
+  <path d="m10.5 10.5 3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+</svg>
+
+<ul class="listbox" role="listbox" aria-label="Colleges" [id]="listId" [hidden]="!open">
+  @for (option of results; track option.collegeId; let i = $index) {
+    <li
+      class="option"
+      role="option"
+      [id]="optionId(i)"
+      [class.is-active]="i === activeIndex"
+      [attr.aria-selected]="i === activeIndex"
+      (mousedown)="onOptionMousedown($event, option)"
+      (mouseenter)="activeIndex = i">
+      <span class="option__name">{{ option.collegeName }}</span>
+      <span class="option__code">Code {{ option.collegeId }}</span>
+    </li>
+  } @empty {
+    <li class="option option--empty" role="presentation">No colleges match “{{ query }}”</li>
+  }
+</ul>

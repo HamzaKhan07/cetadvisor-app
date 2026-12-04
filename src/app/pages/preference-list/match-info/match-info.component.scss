@@ -1,0 +1,128 @@
+:host {
+  position: relative;
+  display: inline-flex;
+}
+
+/* 11px icon, 22px tap target. */
+.info-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin: -5px -6px -5px -3px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--color-text-subtle);
+  cursor: pointer;
+
+  svg {
+    width: 11px;
+    height: 11px;
+  }
+
+  &:hover,
+  &[aria-expanded='true'] {
+    color: var(--color-text);
+  }
+}
+
+/* Anchored under the icon, right-aligned since the icon sits at the card's right edge. */
+.popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: -10px;
+  z-index: 5;
+  width: 218px;
+  padding: 6px;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: 0 8px 24px var(--color-shadow);
+  font-weight: 400;
+  text-align: left;
+  text-transform: none;
+  white-space: normal;
+  animation: pop-in 0.15s ease-out;
+
+  /* Caret pointing at the icon. */
+  &::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    right: 14px;
+    width: 8px;
+    height: 8px;
+    border-top: 1px solid var(--color-border-subtle);
+    border-left: 1px solid var(--color-border-subtle);
+    background: var(--color-surface);
+    transform: rotate(45deg);
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+.popover__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.popover__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
+
+  --level-accent: var(--color-success);
+  --level-track: var(--color-success-surface);
+
+  &[data-level='medium'] {
+    --level-accent: var(--color-warning);
+    --level-track: var(--color-warning-surface);
+  }
+
+  &[data-level='low'] {
+    --level-accent: var(--color-danger);
+    --level-track: var(--color-danger-surface);
+  }
+
+  &.is-current {
+    background: var(--level-track);
+  }
+}
+
+.popover__dot {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  margin-top: 5px;
+  border-radius: 50%;
+  background: var(--level-accent);
+}
+
+.popover__label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.popover__range {
+  margin-left: 4px;
+  font-size: 0.6875rem;
+  color: var(--color-text-muted);
+}
+
+.popover__hint {
+  display: block;
+  font-size: 0.6875rem;
+  line-height: 1.35;
+  color: var(--color-text-muted);
+}

@@ -1,0 +1,117 @@
+/* Two columns: branch labels, then the plot. Gridlines and axis share the plot column. */
+.chart {
+  --label-width: minmax(96px, 9.5rem);
+
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--label-width) minmax(0, 1fr);
+  column-gap: 16px;
+  font-size: 0.75rem;
+}
+
+.chart__grid,
+.chart__axis {
+  position: relative;
+  grid-column: 2;
+}
+
+.chart__grid {
+  grid-row: 1;
+}
+
+.chart__gridline {
+  position: absolute;
+  top: -6px;
+  bottom: -6px;
+  width: 1px;
+  background: var(--color-border-subtle);
+
+  &.is-zero {
+    background: var(--color-border);
+  }
+}
+
+.chart__rows {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-row: 1;
+  grid-template-columns: subgrid;
+  row-gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: contents;
+
+  &.is-highlight .row__label {
+    font-weight: 600;
+    color: var(--color-text);
+  }
+}
+
+.row__label {
+  align-self: center;
+  line-height: 1.3;
+  color: var(--color-text-secondary);
+}
+
+.row__plot {
+  position: relative;
+  height: 20px;
+  align-self: center;
+}
+
+.row__bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  background: var(--color-success);
+  animation: grow-right 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  &.is-below {
+    left: auto;
+    right: 50%;
+    background: var(--color-danger-soft);
+  }
+}
+
+@keyframes grow-right {
+  from {
+    width: 0;
+  }
+}
+
+.chart__axis {
+  height: 16px;
+  margin-top: 14px;
+  font-size: 0.6875rem;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.chart__tick {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 639px) {
+  .chart {
+    --label-width: minmax(80px, 7rem);
+
+    column-gap: 10px;
+    font-size: 0.6875rem;
+  }
+
+  .row__plot {
+    height: 16px;
+  }
+
+  .chart__axis {
+    font-size: 0.625rem;
+  }
+}

@@ -1,0 +1,403 @@
+:host {
+  display: block;
+  /* Lets the plain variant adapt to the width it is given, not the viewport. */
+  container-type: inline-size;
+}
+
+/* Level → color mapping. Everything below reads the --level-* variables. */
+.card {
+  position: relative;
+  padding: 36px 52px 44px;
+  border-radius: var(--radius-lg);
+  background: var(--level-surface);
+
+  --level-accent: var(--color-success);
+  --level-text: var(--color-success-text);
+  --level-track: var(--color-success-track);
+  --level-surface: var(--color-success-surface);
+  --level-badge: var(--color-success-badge);
+  --level-badge-text: var(--color-success-badge-text);
+
+  &[data-level='medium'] {
+    --level-accent: var(--color-warning);
+    --level-text: var(--color-warning-text);
+    --level-track: var(--color-warning-track);
+    --level-surface: var(--color-warning-surface);
+    --level-badge: var(--color-warning-badge);
+    --level-badge-text: var(--color-warning-badge-text);
+  }
+
+  &[data-level='low'] {
+    --level-accent: var(--color-danger);
+    --level-text: var(--color-danger-text);
+    --level-track: var(--color-danger-track);
+    --level-surface: var(--color-danger-surface);
+    --level-badge: var(--color-danger-badge);
+    --level-badge-text: var(--color-danger-badge-text);
+  }
+}
+
+.card__main {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+
+/* ---- Donut ---- */
+.donut {
+  position: relative;
+  flex-shrink: 0;
+  width: 212px;
+  aspect-ratio: 1;
+
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.donut__track,
+.donut__arc {
+  fill: none;
+  stroke-width: 19;
+}
+
+.donut__track {
+  stroke: var(--color-surface);
+}
+
+.donut__arc {
+  stroke: var(--level-accent);
+  stroke-linecap: round;
+  stroke-dasharray: var(--arc) var(--circ);
+  animation: donut-fill 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes donut-fill {
+  from {
+    stroke-dasharray: 0 var(--circ);
+  }
+}
+
+.donut__value {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 2.875rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+/* ---- Info ---- */
+.card__info {
+  min-width: 0;
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 28px;
+  border-radius: var(--radius-pill);
+  background: var(--level-badge);
+  color: var(--level-badge-text);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.card__title {
+  margin-top: 18px;
+  font-size: 1.75rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.card__meta {
+  margin-top: 6px;
+  font-size: 1.0625rem;
+  color: var(--color-text-muted);
+}
+
+.stats {
+  display: flex;
+  gap: 20px;
+  margin: 40px 0 0;
+}
+
+.stat {
+  flex: 0 1 154px;
+  padding: 8px 12px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  text-align: center;
+}
+
+.stat__label {
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+
+.stat__value {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin: 2px 0 0;
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+
+  svg {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.stat__value--user {
+  color: var(--level-text);
+}
+
+/* ---- Comparison bars ---- */
+.bars {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 14px 28px;
+  margin-top: 44px;
+  font-size: 0.875rem;
+}
+
+.bar {
+  height: 10px;
+  overflow: hidden;
+
+  > span {
+    display: block;
+    height: 100%;
+    animation: bar-grow 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+.bar--user {
+  background: var(--level-track);
+
+  > span {
+    background: var(--level-accent);
+  }
+}
+
+.bar--cutoff {
+  background: var(--color-cutoff-track);
+
+  > span {
+    background: var(--color-cutoff);
+  }
+}
+
+@keyframes bar-grow {
+  from {
+    width: 0;
+  }
+}
+
+/* ---- Mobile: stacked, centered ---- */
+@media (max-width: 639px) {
+  .card {
+    padding: 24px 16px 28px;
+  }
+
+  .card__main {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .donut {
+    width: 112px;
+    margin-top: 4px;
+  }
+
+  .donut__value {
+    font-size: 1.5rem;
+  }
+
+  .card__info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    text-align: center;
+  }
+
+  .badge {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    padding: 2px 8px;
+    font-size: 0.6875rem;
+  }
+
+  .card__title {
+    margin-top: 0;
+    font-size: 1.125rem;
+  }
+
+  .card__meta {
+    margin-top: 2px;
+    font-size: 0.75rem;
+  }
+
+  .stats {
+    justify-content: center;
+    gap: 12px;
+    margin-top: 14px;
+  }
+
+  .stat {
+    flex-basis: 110px;
+    padding: 6px 8px 8px;
+  }
+
+  .stat__label {
+    font-size: 0.6875rem;
+  }
+
+  .stat__value {
+    font-size: 1rem;
+
+    svg {
+      width: 12px;
+      height: 12px;
+    }
+  }
+
+  .bars {
+    gap: 12px;
+    margin-top: 24px;
+    font-size: 0.6875rem;
+  }
+
+  .bar {
+    height: 6px;
+  }
+}
+
+/* ---- Plain variant: sits inside a white panel (Admission Chances) ---- */
+.card--plain {
+  padding: 0;
+  background: transparent;
+
+  .card__main {
+    gap: 28px;
+  }
+
+  .donut {
+    width: 180px;
+  }
+
+  .donut__track {
+    stroke: var(--level-track);
+  }
+
+  .donut__value {
+    font-size: 2.25rem;
+  }
+
+  .card__title {
+    margin-top: 14px;
+    font-size: 1.375rem;
+  }
+
+  .card__meta {
+    font-size: 0.875rem;
+  }
+
+  .stats {
+    margin-top: 24px;
+  }
+
+  .bars {
+    margin-top: 32px;
+  }
+}
+
+/*
+ * Narrow card (a phone, or one column of a 2-column grid on a mid-size screen): smaller donut
+ * kept beside the text and compact stat boxes. Keyed to the card's own width, not the viewport.
+ */
+@container (max-width: 560px) {
+  .card--plain {
+    padding: 0;
+
+    .card__main {
+      flex-direction: row;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .donut {
+      width: 104px;
+      margin-top: 0;
+    }
+
+    .donut__value {
+      font-size: 1.375rem;
+    }
+
+    .card__info {
+      display: block;
+      width: auto;
+      text-align: left;
+    }
+
+    .badge {
+      position: static;
+      padding: 2px 10px;
+      font-size: 0.6875rem;
+    }
+
+    .card__title {
+      margin-top: 8px;
+      font-size: 1.0625rem;
+    }
+
+    .card__meta {
+      margin-top: 2px;
+      font-size: 0.75rem;
+    }
+
+    .stats {
+      flex-wrap: wrap; /* very narrow cards: stack the two boxes rather than clip them */
+      justify-content: flex-start;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .stat {
+      flex: 0 1 96px;
+      padding: 6px 8px 8px;
+    }
+
+    .stat__label {
+      font-size: 0.5625rem;
+    }
+
+    .stat__value {
+      font-size: 1rem;
+
+      svg {
+        width: 12px;
+        height: 12px;
+      }
+    }
+
+    .bars {
+      gap: 12px 16px;
+      margin-top: 20px;
+      font-size: 0.625rem;
+    }
+
+    .bar {
+      height: 6px;
+    }
+  }
+}

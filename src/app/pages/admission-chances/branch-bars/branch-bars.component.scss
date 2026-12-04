@@ -1,0 +1,82 @@
+.bars {
+  display: grid;
+  grid-template-columns: minmax(96px, 9.5rem) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.75rem;
+}
+
+/* Each row joins the parent grid so labels, bars and values line up in columns. */
+.bar {
+  display: contents;
+
+  --bar-fill: var(--color-success);
+  --bar-track: var(--color-surface-muted);
+
+  &[data-tone='medium'] {
+    --bar-fill: var(--color-warning);
+  }
+
+  &[data-tone='low'] {
+    --bar-fill: var(--color-danger-soft);
+  }
+
+  &[data-tone='cutoff'] {
+    --bar-fill: var(--color-cutoff);
+    --bar-track: var(--color-cutoff-track);
+  }
+
+  &.is-highlight {
+    .bar__label,
+    .bar__value {
+      font-weight: 600;
+      color: var(--color-text);
+    }
+  }
+}
+
+.bar__label {
+  line-height: 1.3;
+  color: var(--color-text-secondary);
+}
+
+.bar__track {
+  height: 10px;
+  overflow: hidden;
+  background: var(--bar-track);
+
+  > span {
+    display: block;
+    height: 100%;
+    background: var(--bar-fill);
+    animation: bar-grow 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@keyframes bar-grow {
+  from {
+    width: 0;
+  }
+}
+
+.bar__value {
+  min-width: 6ch;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 639px) {
+  .bars {
+    grid-template-columns: minmax(80px, 7rem) minmax(0, 1fr) auto;
+    gap: 12px 12px;
+    font-size: 0.6875rem;
+  }
+
+  .bar__track {
+    height: 8px;
+  }
+}
