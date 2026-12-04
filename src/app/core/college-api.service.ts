@@ -11,7 +11,7 @@ import {
   PastCutoffYear
 } from './college-api.models';
 
-const API_BASE_URL = 'http://localhost:8000';
+const API_BASE_URL = 'https://cetadvisor-server.vercel.app';
 
 @Injectable({ providedIn: 'root' })
 export class CollegeApiService {
