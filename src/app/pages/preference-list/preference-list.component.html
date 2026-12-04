@@ -39,15 +39,22 @@
             <div class="field__control">
               <select
                 class="select"
+                [class.is-loading]="optionsState === 'loading'"
+                [attr.aria-busy]="optionsState === 'loading'"
                 [id]="'pref-' + field.key"
                 [formControlName]="field.key"
                 [attr.aria-invalid]="isInvalid(field.key)"
                 [attr.aria-describedby]="isInvalid(field.key) ? 'pref-' + field.key + '-error' : null">
-                @if (field.placeholder) {
-                  <option value="" disabled>{{ optionsState === 'loading' ? 'Loading…' : field.placeholder }}</option>
-                }
-                @for (option of options[field.key]; track option) {
-                  <option [value]="option">{{ option }}</option>
+                @if (optionsState === 'loading') {
+                  <!-- Carries the control's current value so the select shows "Loading…" instead of a blank. -->
+                  <option [value]="form.controls[field.key].value">Loading…</option>
+                } @else {
+                  @if (field.placeholder) {
+                    <option value="" disabled>{{ field.placeholder }}</option>
+                  }
+                  @for (option of options[field.key]; track option) {
+                    <option [value]="option">{{ option }}</option>
+                  }
                 }
               </select>
               <svg class="field__chevron" viewBox="0 0 16 16" aria-hidden="true">
@@ -62,7 +69,7 @@
         }
       </div>
 
-      <button type="submit" class="btn btn--dark form__submit" [disabled]="resultsState === 'loading'">
+      <button type="submit" class="btn btn--dark form__submit" [disabled]="resultsState === 'loading' || optionsState === 'loading'">
         @if (resultsState === 'loading') {
           <span class="spinner" aria-hidden="true"></span>
           Generating…

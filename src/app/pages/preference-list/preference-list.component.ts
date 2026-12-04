@@ -80,6 +80,7 @@ export class PreferenceListComponent implements OnInit {
 
   loadOptions(): void {
     this.optionsState = 'loading';
+    this.setSelectsEnabled(false);
     forkJoin({
       courseName: this.api.getCourses(),
       place: this.api.getPlaces(),
@@ -97,9 +98,25 @@ export class PreferenceListComponent implements OnInit {
             status: [ALL_STATUSES, ...options.status.filter(status => status !== ALL_STATUSES)]
           };
           this.optionsState = 'success';
+          this.setSelectsEnabled(true);
         },
-        error: () => (this.optionsState = 'error')
+        error: () => {
+          this.optionsState = 'error';
+          this.setSelectsEnabled(true);
+        }
       });
+  }
+
+  /** Locks the dropdowns while their options load. Disabled values still reach getRawValue(). */
+  private setSelectsEnabled(enabled: boolean): void {
+    for (const { key } of this.selectFields) {
+      const control = this.form.controls[key];
+      if (enabled) {
+        control.enable({ emitEvent: false });
+      } else {
+        control.disable({ emitEvent: false });
+      }
+    }
   }
 
   isInvalid(key: SelectKey | 'perc'): boolean {
@@ -108,6 +125,7 @@ export class PreferenceListComponent implements OnInit {
   }
 
   generate(): void {
+    if (this.optionsState === 'loading') return;
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;

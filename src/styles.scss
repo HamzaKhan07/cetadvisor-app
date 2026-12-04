@@ -334,8 +334,13 @@ button {
   cursor: pointer;
 
   &:invalid,
-  &:has(option[value='']:checked) {
+  &:has(option[value='']:checked),
+  &.is-loading {
     color: var(--color-text-subtle);
+  }
+
+  &.is-loading {
+    cursor: progress;
   }
 
   option {
